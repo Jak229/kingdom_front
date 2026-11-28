@@ -10,6 +10,10 @@ import {
   SKINS,
   STREAK,
   UNITS,
+  AD_CR,
+  AD_CR_DAY,
+  adCrLeft,
+  adCrystals,
   achProgress,
   addReserve,
   buySkin,
@@ -23,6 +27,7 @@ import {skinPreview} from '../render/skins.js';
 import {AU} from '../audio.js';
 import {$} from './dom.js';
 import {inGame} from './menu.js';
+import {adFailText, adReady, onAdReady, watchAd} from './adbutton.js';
 
 let tab = 'tasks';
 
@@ -174,6 +179,21 @@ export function renderMeta() {
   if (tab === 'tasks') fillTasks(box);
   else if (tab === 'ach') fillAch(box);
   else fillShop(box);
+  syncCrAd();
+}
+// "watch an ad for crystals" under the balance: only with an ad ready and some left for today
+let crAdMsg = '';
+export function syncCrAd() {
+  const b = $('crAd'),
+    left = adCrLeft();
+  b.hidden = !crAdMsg && (!adReady() || left <= 0);
+  if (b.hidden || b.disabled) return;
+  b.textContent = '';
+  if (crAdMsg) {
+    b.textContent = crAdMsg;
+    return;
+  }
+  b.append(tr('ad_cr') + ' ', crys('+' + AD_CR), ' ' + tr('ad_crLeft', left, AD_CR_DAY));
 }
 // login reward strip on the title screen: the days of the run, today's lit up
 export function renderStreak() {
@@ -250,4 +270,23 @@ export function initMeta() {
     if (!$('pMeta').hidden) renderMeta();
   });
   metaLabel();
+  onAdReady(() => {
+    if (!$('pMeta').hidden) syncCrAd();
+  });
+  $('crAd').addEventListener('click', async () => {
+    const b = $('crAd');
+    if (b.disabled || adCrLeft() <= 0) return;
+    b.disabled = true;
+    const ok = await watchAd();
+    b.disabled = false;
+    if (ok && adCrystals()) AU.fx.award.call(AU);
+    else if (!ok) {
+      crAdMsg = adFailText();
+      setTimeout(() => {
+        crAdMsg = '';
+        syncCrAd();
+      }, 3500);
+    }
+    renderMeta();
+  });
 }

@@ -1,5 +1,6 @@
 /* Nights and robots: waves, bosses, every robot kind and how they hit walls, people and the commander. */
-import {C, GY, PORTAL, VEH, nightLen, season, seasonIdx} from '../config.js';
+import {C, GY, PORTAL, PURSE, VEH, nightLen, season, seasonIdx} from '../config.js';
+import {PF} from '../platform.js';
 import {TOOL_OF, tokN, tr} from '../i18n/index.js';
 import {lerp, rnd} from '../util.js';
 import {S, mkPerson, mod} from '../state.js';
@@ -154,7 +155,9 @@ export function startDay() {
   toast(
     fm +
       (newSeason ? season().note : tr('dawn', S.day) + (saved ? tr('saved') : '')) +
-      (supply ? tr('supplyDrop') : '')
+      (supply ? tr('supplyDrop') : '') +
+      // the morning crate of the quick buttons (a rewarded ad, only where one is ready)
+      (PF.canReward && !S.tut && S.coins < PURSE ? tr('ad_dawnHint') : '')
   );
 }
 /* later fronts: from front II each front brings one new robot and its own boss; from front VI on they all come mixed */

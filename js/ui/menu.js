@@ -7,13 +7,13 @@ import {clamp, roman} from '../util.js';
 import {S, newState, setS} from '../state.js';
 import {toast} from '../logic/rules.js';
 import {clearSave, loadGame, readSave, saveGame} from '../save.js';
-import {fillEnd, initEnd} from './end.js';
+import {REVIVE_TOK, fillEnd, initEnd, setReviveStart} from './end.js';
 import {AU} from '../audio.js';
 import {PF} from '../platform.js';
 import {$} from './dom.js';
 import {layoutCorner} from './touch.js';
 import {syncToggles} from './settings.js';
-import {deployReserve, metaLabel, renderMeta, renderStreak} from './meta.js';
+import {deployReserve, deployUnit, metaLabel, renderMeta, renderStreak} from './meta.js';
 import {againDaily, dailyLabel, renderDaily} from './daily.js';
 import {PROF, dailyRec, dailyStart, onChange} from '../meta.js';
 
@@ -250,6 +250,12 @@ export function initMenu() {
     begin(null, nx);
   });
   initEnd();
+  // the second chance after an ad: the same dawn, with the extra tokens already in the save and veterans out of HQ
+  setReviveStart((sv, vets) => {
+    begin(sv);
+    for (let i = 0; i < vets; i++) deployUnit('vet');
+    toast(tr('e_reviveAdGot', REVIVE_TOK, vets));
+  });
   $('toMenu').addEventListener('click', () => {
     $('end').hidden = true;
     openMenu();

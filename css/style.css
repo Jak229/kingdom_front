@@ -16,13 +16,10 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);overflow:hidde
 #corner button{font-family:var(--display);font-size:13px;background:rgba(10,12,16,.6);color:var(--fg);border:1px solid var(--line);padding:6px 10px;cursor:pointer}
 #mbtn::before{content:'\2630  '}
 #fsbtn::before{content:'\26F6'}
-#adbtn{border-color:var(--accent)!important;color:var(--accent)!important}
-#adbtn::before{content:'\25B6  '}
 html.touch #corner{top:8px;left:8px;right:auto;bottom:auto;flex-direction:column;gap:10px}
 html.touch #corner button{width:44px;height:44px;padding:0;border-radius:50%;font-size:0;display:flex;align-items:center;justify-content:center;background:rgba(10,12,16,.55);border:2px solid rgba(255,255,240,.3)}
 html.touch #mbtn::before,html.touch #fsbtn::before{content:'\2630';font-size:20px;line-height:1;font-family:var(--body)}
 html.touch #fsbtn::before{content:'\26F6'}
-html.touch #adbtn::before{content:'\25B6' attr(data-s);font-size:12px;line-height:1;font-family:var(--display);white-space:nowrap}
 html.touch #fsbtn.on{background:rgba(217,180,74,.35)}
 html.touch #corner #snd{display:none}
 html.touch .keys{display:none}
@@ -145,6 +142,15 @@ button.go.daily.fresh::after{content:'';flex:none;width:8px;height:8px;border-ra
 #quick .qb svg{width:26px;height:26px}
 #quick .qb span{font-family:var(--display);font-size:10px;line-height:1;color:var(--fg);white-space:nowrap}
 #quick #qShop{border-color:#6fd8f0}
+#quick #qAd{border-color:#8fd16a;color:#8fd16a}
+#quick #qAd span{color:#d6f5c0;font-size:12px}
+#quick #qAd.hot{animation:adpulse 1.6s ease-in-out infinite;border-color:#ffd75a}
+#quick #qAd.hot span{color:#ffe9a0}
+@keyframes adpulse{0%,100%{box-shadow:0 2px 0 rgba(0,0,0,.45),0 0 0 0 rgba(255,215,90,.55)}50%{box-shadow:0 2px 0 rgba(0,0,0,.45),0 0 0 7px rgba(255,215,90,0)}}
+@media (prefers-reduced-motion:reduce){#quick #qAd.hot{animation:none}}
+button.go.ad::before{content:'\25B6\00a0\00a0';font-size:.8em}
+button.go.ad:not(.alt){background:#8fd16a;color:#10160c}
+#crAd{align-self:stretch;font-size:15px;padding:8px 14px;border-color:#8fd16a;color:#d6f5c0}
 #quick #qShop span{color:#bdeffa;font-size:12px}
 #quick .qb.fresh::after{content:'';position:absolute;top:-5px;right:-5px;width:11px;height:11px;border-radius:50%;background:#e8573a;box-shadow:0 0 0 2px #0c0e14}
 html.touch #quick .qb{width:52px;height:50px}

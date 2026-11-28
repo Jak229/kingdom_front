@@ -16,7 +16,7 @@
 
 Запуск локально: любой статический сервер, например `python3 -m http.server`, затем открыть http://localhost:8000. Двойной клик по `index.html` не сработает: браузер не грузит модули с `file://`.
 
-Версия: v26.
+Версия: v27.
 
 ## Сборка для игровых порталов
 
@@ -26,15 +26,15 @@ npm install
 npm run build
 ```
 
-Получится `export/front-line-v26.zip` (и та же папка распакованной в `export/dist/`). В архиве `index.html` лежит в корне, все пути относительные, модули собраны в один скрипт `js/game.js`, внешних запросов нет, кроме SDK самого портала. Такой zip загружается на порталы, принимающие HTML5-игры, и работает внутри их iframe.
+Получится `export/front-line-v27.zip` (и та же папка распакованной в `export/dist/`). В архиве `index.html` лежит в корне, все пути относительные, модули собраны в один скрипт `js/game.js`, внешних запросов нет, кроме SDK самого портала. Такой zip загружается на порталы, принимающие HTML5-игры, и работает внутри их iframe.
 
 Под каждый портал своя сборка, в ней остаётся только его SDK:
 
 ```
-npm run build                          # CrazyGames        -> front-line-v26.zip
-npm run build:gd                       # GameDistribution  -> front-line-v26-gd.zip
+npm run build                          # CrazyGames        -> front-line-v27.zip
+npm run build:gd                       # GameDistribution  -> front-line-v27-gd.zip
 node build.mjs --platform=gd --gd-id=<id игры>   # то же, с id игры из кабинета GameDistribution
-npm run build:itch                     # itch.io и любые сайты, без рекламы -> front-line-v26-itch.zip
+npm run build:itch                     # itch.io и любые сайты, без рекламы -> front-line-v27-itch.zip
 npm run build:all                      # все три
 ```
 
