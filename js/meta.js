@@ -295,3 +295,19 @@ export function addReserve(id, n) {
   PROF.reserve[id] = Math.max(0, (PROF.reserve[id] || 0) + n);
   changed();
 }
+
+// crystals for a rewarded ad in the shop: a few each day, counted by the local date
+export const AD_CR = 5,
+  AD_CR_DAY = 5;
+export function adCrLeft() {
+  const a = PROF.adc;
+  return AD_CR_DAY - (a && a.d === today() ? a.n : 0);
+}
+export function adCrystals() {
+  if (adCrLeft() <= 0) return false;
+  const d = today();
+  PROF.adc = {d, n: (PROF.adc && PROF.adc.d === d ? PROF.adc.n : 0) + 1};
+  PROF.cr += AD_CR;
+  changed();
+  return true;
+}
